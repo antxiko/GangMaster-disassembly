@@ -4,7 +4,7 @@
 NOMBRE = 'Gang Master'
 EDITOR = 'ASCII'
 ANIO = 1983
-REPOSITORIO = 'https://github.com/antxiko/Gang Master-disassembly'
+REPOSITORIO = 'https://github.com/antxiko/GangMaster-disassembly'
 SHA1 = '1ce1ebbb0f62224aa776c4523e2ef708154e7b52'
 TAM = 16384
 CODIGO = 12732

@@ -11,8 +11,8 @@ El desensamblado comentado de **Gang Master** (ASCII, 1983) para MSX, un cartuch
 - La aventura entera, traducida: [LA HISTORIA](docs/es/LA-HISTORIA.md).
 - Cada imagen y cada sonido sale de leer la ROM o de ejecutarla en un MSX emulado por nosotros.
 
-La web: <https://antxiko.github.io/Gang Master-disassembly/es/>
-(en inglés: <https://antxiko.github.io/Gang Master-disassembly/>).
+La web: <https://antxiko.github.io/GangMaster-disassembly/es/>
+(en inglés: <https://antxiko.github.io/GangMaster-disassembly/>).
 
 ## Rehacerlo
 
