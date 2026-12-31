@@ -1,0 +1,373 @@
+# Lo que hace cada linea del programa en BASIC. tools/listado.py lo junta con los bytes del cartucho y lo mete en src/gangmaster.asm.
+#   B linea  titulo de un bloque          R linea  nombre de una rutina (lo que se llama con GOSUB)
+#   C linea o desde-hasta  comentario     V variable  que guarda
+B 10 EL ARRANQUE Y LA PORTADA
+C 10 La fecha y la hora en que el autor guardo el programa: 2 de octubre de 1983, a las 15:15
+C 20 Pantalla grafica, sprites de 16 x 16 al doble y sin clic en las teclas; las listas y 400 letras para textos
+C 40 Abre la pantalla para escribir en ella, carga los dibujos y el marco, y desde aqui un disparo empieza la partida
+C 45 La portada entera, con sus tiros, y otra vez, hasta que alguien aprieta
+C 70 Ya no mira los disparos. Los ocho colores de las fichas estan en B70D
+C 150 El azar sale del reloj. Vuelve a cargar los dibujos
+B 170 1. EL GUARDA
+C 170 Limpia y dibuja la entrada del banco y al guarda
+C 174 El letrero del banco
+C 175 "Oh, hay un guarda. Dice algo"
+B 260 1. EL GUARDA: DOS FICHAS, CUATRO INTENTOS
+C 260 El cartel
+C 270 Los cuatro renglones
+C 280 Y sus numeros
+C 290 H y B, las dos pistas
+C 300 "¿Jugamos a Hit & Blow?"
+C 330 Dos fichas distintas de las ocho, con forma de bombilla; las dos funciones dicen donde va cada una
+C 340 Cada intento: pone las fichas
+C 350 Las pistas: H, en su sitio; B, esta pero en otro sitio
+C 360 Las dos en su sitio
+C 370 Si no lo ha sacado: "No sabes hacer ni algo tan facil..."
+C 390 La musica, limpia el cuadro del texto y esconde la mano
+B 420 2. LA EMPLEADA: TRES FICHAS, SEIS INTENTOS
+C 420 Dibuja a la empleada con los brazos en alto
+C 430 "¡Aaah! ¡Si me ganas a Hit & Blow, no llamo a nadie!"
+C 520 El cartel
+C 530 Los seis renglones
+C 540 H y B
+C 550 Tres fichas, billetes de un dolar
+C 560 Cada intento
+C 570 Las pistas
+C 580 Las tres en su sitio
+C 590 Si no: "No sabes ni hacer esto. Guarda, aqui hay alguien un poco raro"
+C 610 La musica
+B 630 3. LA REJA: TRES FICHAS, CINCO INTENTOS
+C 630 El poste de en medio y las barras
+C 640 Las otras barras
+C 650 El letrero "Camara acorazada" y el tirador
+C 660 "¡Ah! Por fin la entrada de la camara"
+C 730-740 La cerradura, de cerca
+C 750 El cartel
+C 760 Los cinco renglones, y H y B
+C 765 "Es una cerradura de Hit & Blow"
+C 770 Tres fichas, llaves
+C 780 Cada intento
+C 790 Las pistas
+C 800 Las tres en su sitio
+C 810 Si no: "¡Al ladron! ¡Al ladron!"
+C 830 La musica
+B 850 4. LA ALARMA: CUATRO FICHAS, CUATRO INTENTOS
+C 850-860 El pasillo
+C 870 El fondo
+C 880 Los cuatro rayos y las cuatro columnas
+C 890 La cuarta columna y los numeros
+C 895 "¡Una alarma de infrarrojos!"
+C 900 H y B, de cada columna
+C 910 Cuatro fichas, bombillas
+C 920 Cada intento
+C 930 Las pistas
+C 940 Las cuatro en su sitio
+C 950 Si no: "¡Al ladron!"
+C 970 La musica
+B 990 5. LAS CUATRO PUERTAS
+C 990 El pasillo libre
+C 1020 "Oh, un pasillo nuevo"
+C 1090-1100 La pared y el suelo
+C 1110 Las cuatro puertas y su numero
+C 1114 Que puerta señala la mano
+C 1115 "Hay muchas puertas" y "Abre la puerta de este color". La prueba es la rutina de abajo; luego, a los armarios
+R 1120 puertas
+C 1120 Cuatro renglones a la izquierda
+C 1130 Cinco cuadros pequenos para las pistas
+C 1140 Y el quinto renglon
+C 1145 Cuatro fichas. DN es la puerta buena, y DO, el color de la ficha que va en ese sitio
+C 1150 El texto de esta prueba
+C 1180 Cinco intentos
+C 1190 Las pistas, con letras H y B
+C 1200-1210 Si lo saca, deja de probar. Si no lo saca, sigue igual: le toca adivinar
+C 1220 Limpia el cuadro del texto
+C 1230 Ensena un color: hay que abrir la que ocupa el sitio de ese color
+C 1240 "Abre la de este color"
+C 1290 La mano
+C 1300 En cual ha apretado
+C 1311-1320 En ninguna: sigue
+C 1330 Esconde la mano
+C 1340 La buena
+C 1350 La mala: el calabozo
+C 1390 La ventana, con barrotes
+C 1400 "Te han atrapado"
+B 1420 6. LOS ARMARIOS
+C 1420-1430 La habitacion
+C 1440 Los cuatro armarios y su numero
+C 1450 Los cuatro intentos
+C 1460 Y los cuadros de las pistas
+C 1470 "¡Oh, armarios!"
+C 1490 Cuatro fichas, llaves; DN, el armario bueno
+C 1500 Cuatro intentos
+C 1510 Las pistas
+C 1520-1530 Si lo saca, deja de probar
+C 1540 Limpia el cuadro del texto
+C 1550 Ensena el color
+C 1560 "Abre el armario de este color"
+C 1600 La mano
+C 1610-1630 En que armario ha apretado
+C 1640 Esconde la mano
+C 1650 El malo: "¿Que estas abriendo? La llave esta en otro sitio"
+B 1680 7. LAS CAJAS DE LAS LLAVES
+C 1680 La musica y la habitacion
+C 1690 El lado
+C 1700 Las cuatro cajas
+C 1704 Que caja señala la mano
+C 1705 "Hay cajas de llaves". La misma rutina que las puertas
+B 1940 8. LA CAJA FUERTE
+C 1940 Dibuja la caja fuerte
+C 1980 "¡Por fin estoy delante de la caja fuerte!"
+C 2020 La placa
+C 2030 Las letras KEY
+C 2040 Los cuatro huecos
+C 2044 Que hueco señala la mano
+C 2045 "Es la llave de la caja" y "Mete la llave de este color". La misma rutina
+B 2280 EL ORO
+C 2280 Diez lingotes, en cuatro filas, cada uno de un amarillo al azar
+C 2310 Los rellena
+C 2320 "¡Bien! ¡O-oro! Ahora solo queda robar un coche y huir"
+B 2400 9. EL COCHE: CINCO FICHAS, SEIS INTENTOS
+C 2400 Dibuja el coche
+C 2410 "Oh, huyamos en ese coche"
+C 2490 El coche, de cerca
+C 2540 Los seis renglones, en dos columnas
+C 2550 Los cuadros de las pistas
+C 2560 "¡Bien! Una llave asi la abro"
+C 2590 Cinco fichas, llaves de coche
+C 2600 Cada intento
+C 2610 Las pistas
+C 2620 Las cinco en su sitio
+C 2630 Si no: "Te han detenido por robar un coche"
+C 2660 La musica
+B 2680 10. EL PEAJE: SEIS FICHAS, SIETE INTENTOS
+C 2680 Dibuja al hombre del peaje
+C 2690 "¡Muy bien! Si sabes hacer esto, te dejo pasar a la autopista"
+C 2770 El cartel "Airport Line"
+C 2800 Los siete renglones
+C 2810 "Parece que si no hago esto no paso"
+C 2850 Seis fichas, monedas de diez centavos
+C 2860 Cada intento
+C 2870 Las pistas
+C 2880 Las seis en su sitio
+C 2890 Si no: "¡Al que no sabe hacer esto no lo dejo pasar!"
+C 2920 La musica
+B 2940 11. EL AEROPUERTO: SIETE FICHAS, OCHO INTENTOS
+C 2940 La carretera
+C 2980 "Por fin he llegado al aeropuerto"
+C 3050 Dibuja a la azafata
+C 3060 "Una persona para Nueva York, ¿verdad? Entonces, esto..."
+C 3140 El billete, de MASTER LAND a NEW YORK
+C 3160 Los siete sitios
+C 3170 Los ocho cuadros de las pistas
+C 3180 "Ponga el dinero encima del billete"
+C 3210 Siete fichas, billetes de un dolar
+C 3220 Cada intento
+C 3230 Las pistas
+C 3240 Borra las fichas del billete y las deja apuntadas al lado, como puntos de color
+C 3250 Las siete en su sitio
+C 3260 Si no: "¡A quien no sabe hacer esto no le podemos vender el billete!"
+C 3290 La musica
+B 3310 EL FINAL
+C 3310 Dibuja el avion
+C 3360 "¡Enhorabuena! Has cumplido tu mision. Enseguida te espera otro trabajo. Sigue asi..."
+C 3420 Escribe el texto letra a letra: la barra cambia de renglon
+C 3430 Espera a que se apriete
+C 3440-3450 GAME OVER, tambien si se ha ganado
+C 3460 Un disparo, y vuelve a empezar desde la portada
+B 3480 PONER LAS FICHAS DE UN INTENTO
+R 3480 pone_fichas
+C 3480 El intento, vacio, y las casillas
+C 3510 Si ya no queda ninguna vacia, pregunta "¿Esta bien esta combinacion?" y saca el Ok
+C 3515 Coge una ficha, o aprieta Ok; la lleva a su casilla y la dibuja alli
+C 3520 La apunta en el intento
+C 3530 Ok vale solo si no falta ninguna
+C 3540 A por otra
+R 3560 pistas
+C 3560 Limpia el cuadro del texto y prepara la cuenta
+C 3561-3562 Las que estan en su sitio: una H cada una, y se tachan
+C 3563 Las demas
+C 3570 ¿Esta en otro sitio?
+C 3580 Una B, y tambien se tachan
+C 3600 Deja la respuesta como estaba
+R 3620 coge_ficha
+C 3620 Ninguna todavia
+C 3630 La mano abierta, y la mueve hasta que se aprieta
+C 3750-3760 La mano se cierra, en dos dibujos
+C 3765 Encima de Ok
+C 3767 Demasiado arriba
+C 3770 Que fila y que columna de fichas
+C 3780 La ficha, de 1 a 8, y tres notas
+C 3800 No se llega
+R 3820 lleva_ficha
+C 3820 La mano lleva la ficha
+C 3940 Desde la primera casilla
+C 3950 Esta sobre esta: la suelta, tres notas y la mano vuelve a su sitio
+C 3960 La siguiente
+C 3970 Sobre ninguna: la ficha se pierde
+R 3990 senala
+C 3990 La mano abierta, hasta que se aprieta
+R 4110 musica_bien
+C 4110-4115 La musica de prueba superada, a tres voces
+C 4120 Vuelve
+B 4140 EL MARCO
+R 4140 marco
+C 4140 El cuadro grande
+C 4150 Las letras GANG MASTER de la esquina
+R 4170 cuadro_de_texto
+C 4170 El borde azul
+C 4180 Las dos columnas de las fichas
+C 4210 Vuelve
+R 4230 dibuja_fichas
+C 4230 Las ocho fichas, dos por fila
+C 4240 Las dibuja con las ordenes de D$
+C 4250 Vuelve
+R 4270 respuesta
+C 4270 Q fichas al azar
+C 4280 Ninguna repetida
+C 4290 Olvida cuales han salido
+R 4310 limpia
+C 4310-4320 El cuadro grande, en gris
+R 4330 limpia_texto
+C 4330 El cuadro del texto
+C 4350 Su borde
+C 4360 Vuelve
+R 4380 espera_disparo
+C 4380 HIT KEY o HIT BUTTON. Compara con la letra O, y no con un cero, pero esa variable vale cero y sale bien
+C 4400 Hasta que se apriete
+R 4430 empieza_teclado
+C 4430 Con el espacio: se juega con los cursores
+R 4440 empieza_joystick_1
+C 4440 Con el boton 1
+R 4450 empieza_joystick_2
+C 4450 Con el boton 2
+B 4480 LOS DIBUJOS
+R 4480 dibuja_guion
+C 4480 Los dibujos son guiones de bytes desde W. De 200 a 206, una orden; 255, el final; menos de 200, otra raya desde el ultimo punto
+R 4490 guion_caja_llena
+C 4490 200: una caja llena
+R 4500 guion_caja
+C 4500 201: una caja
+R 4510 guion_rellena
+C 4510 202: rellena
+R 4520 guion_circulo
+C 4520 203: un circulo
+R 4530 guion_color
+C 4530 204: el color
+R 4540 guion_punto
+C 4540 205: desde que punto
+R 4550 guion_raya
+C 4550 206: una raya suelta
+C 4570 Una raya desde el ultimo punto hasta este
+C 4580 Lo siguiente
+R 5160 carga_dibujos
+C 5160 Los veintidos sprites, de la ROM
+C 5170 Y uno macizo, para tapar
+C 5180 Los siete dibujos de fichas
+B 5190 LA PORTADA, POR DENTRO
+R 5190 portada
+C 5190 Cuatro puntos de partida al azar
+C 5200 El ruido
+C 5210 El dibujo del fondo
+C 5220 Cuatro parejas de manchas que cruzan
+C 5230 Las mueve, y luego las esconde
+C 5240 Las letras de GANG, de una en una
+C 5250 Cada una entra desde ocho lados
+C 5260-5270 Las de MASTER
+C 5280 El tiro en el centro
+C 5290 Esconde lo que sobra
+C 5300-5310 El agujero y las grietas del cristal
+C 5320 El copyright
+C 5330 S. SHIGEMATSU, el autor
+C 5340 Diez veces, las ocho letras
+C 5350-5360 Donde va cada una
+C 5370 En blanco
+C 5380 Un momento
+C 5390 Y en negro
+C 5400 Vuelve
+R 5410 letra_que_entra
+C 5410 El ruido de un tiro
+C 5420 Se acercan desde 32 puntos
+C 5430-5510 Los nueve cuadros
+C 5520 Y en su sitio, la letra
+B 5750 LOS DIBUJOS DE LAS FICHAS, PARA DRAW
+C 5750 El billete de un dolar
+C 5760 La llave
+C 5770 La bombilla
+C 5780 La tarjeta KEY
+C 5790 El ojo de la alarma
+C 5800 La moneda de diez centavos
+C 5810 La llave del coche
+B 6630 LA MANO
+R 6630 mueve_mano
+C 6630 La palanca con que se empezo
+C 6635 El disparo
+C 6640 Las ocho direcciones. Al soltar, la velocidad vuelve a uno
+C 6650-6660 No se sale de la pantalla
+C 6670 Cada vez, medio punto mas deprisa
+C 6680 La mano abierta: dos sprites, negro y blanco
+C 6690 La mano cerrada, con la ficha debajo
+C 6700 Otra vez
+C 6800 Espera a que se suelte
+B 7000 LOS TEXTOS
+R 7000 escribe
+C 7000 Desde el primer renglon
+C 7010 Hasta la barra
+C 7020 No hay mas barras. Otra vez la letra O por un cero
+C 7030-7040 Un renglon
+C 7050 Lo que queda
+C 7060-7070 El siguiente
+C 7080-7090 El ultimo
+C 7100 Vuelve
+V A un byte del dibujo, o hacia donde va la palanca
+V A$ el texto que se escribe, o las fichas del intento
+V A1$ el primer texto de la prueba; en 3510 guarda el intento
+V A2$ el texto que dice que abrir
+V AS no es una variable: es el AS de OPEN
+V B las fichas que estan, pero en otro sitio
+V B$ una letra del texto, o el intento sin tocar
+V BF no es una variable: es el BF de LINE
+V C un color
+V CL los ocho colores, y el de una ficha
+V CU donde esta cada mancha de la portada
+V D$ las ordenes que dibujan cada clase de ficha
+V DK que puerta se ha abierto
+V DL el color de la ficha de la segunda columna
+V DN la puerta buena
+V DO el color que ensena, por su numero
+V F donde se dibuja la ficha: columna
+V G donde se dibuja la ficha: fila
+V H las fichas que estan en su sitio
+V HA la mano: 1 vacia, 2 con ficha
+V HH que intento es
+V HS lo deprisa que va la mano
+V HX la columna de fichas
+V HY la fila de fichas
+V I un contador
+V J un contador
+V K un contador
+V M lo que les falta por entrar a las letras, o un punto
+V MI en que casilla se suelta; -1, Ok
+V MX donde va cada ficha: columna
+V MY donde va cada ficha: fila
+V N un punto del dibujo
+V O la letra O puesta en vez de un cero. Nadie le da valor, asi que vale cero
+V OK 1 si se ha sacado la prueba
+V P la ficha que lleva la mano, de 1 a 8
+V P$ la misma, en letra
+V PP que clase de ficha: billete, llave, bombilla...
+V Q cuantas fichas tiene la respuesta; en la portada, un color
+V Q$ la respuesta
+V QQ$ la respuesta, guardada mientras se cuentan las pistas
+V R una ficha al azar, o un radio
+V S un punto del dibujo
+V SM que letra de la portada
+V SP su sprite
+V ST con que se juega: 0 cursores, 1 y 2 joysticks; en la portada, de cuanto en cuanto entran
+V T un punto del dibujo
+V TT donde empieza cada fila de lingotes
+V U el ultimo punto: columna
+V V el ultimo punto: fila
+V W por donde va el dibujo en la ROM
+V X la mano: columna
+V Y la mano: fila
+V Z la segunda columna de fichas
